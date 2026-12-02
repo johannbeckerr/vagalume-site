@@ -1,6 +1,6 @@
 # vagalume-site
 
-The website for [Vagalume](https://vagalumeapp.com), a free menu bar app for the light on the lid of the MacBook Pro.
+The website for [Vagalume](https://www.vagalumeapp.com), a free menu bar app for the light on the lid of the MacBook Pro.
 
 - `index.html`: the landing page (six languages, styles and script inline)
 - `privacy/index.html`: the privacy policy
