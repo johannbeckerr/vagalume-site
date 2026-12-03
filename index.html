@@ -121,6 +121,7 @@
   .btn svg { width: 19px; height: 19px; flex: none; }
   .note { position: relative; margin: 18px auto 0; max-width: 30em; font-size: 15px; color: var(--muted); text-wrap: balance; animation-delay: 0.6s; }
   .note b { color: var(--fg); font-weight: 600; }
+  .count { position: relative; margin: 10px auto 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
   /* ── The one idea ────────────────────────────────────── */
   .idea { padding: clamp(90px, 16vh, 170px) 22px clamp(100px, 18vh, 190px); text-align: center; }
@@ -206,19 +207,20 @@
     </div>
 
     <div class="actions">
-      <a class="btn primary" href="/Vagalume.zip" download data-umami-event="Download" data-umami-event-place="hero" data-i18n="download">Download free</a>
+      <a class="btn primary" href="https://github.com/johannbeckerr/vagalume-site/releases/latest/download/Vagalume.zip" data-umami-event="Download" data-umami-event-place="hero" data-i18n="download">Download free</a>
       <a class="btn coffee" href="https://buymeacoffee.com/johannbecker" target="_blank" rel="noopener" data-umami-event="Donate" data-umami-event-place="hero">
         <svg aria-hidden="true"><use href="#cup"/></svg><span data-i18n="coffee">Buy me a coffee</span>
       </a>
     </div>
     <p class="note" data-i18n-html="note"><b>Completely free.</b> If you like it, a coffee is always welcome.</p>
+    <p class="count" id="count" hidden></p>
   </section>
 
   <section class="idea">
     <h2 class="reveal"><span data-i18n="m1">No blinking.</span> <span data-i18n="m2">No breathing.</span> <span data-i18n="m3">No modes.</span> <b data-i18n="m4">Just the light.</b></h2>
     <p class="lede reveal" style="--d:.12s" data-i18n="lede">Your logo doesn&rsquo;t need a light show. Vagalume turns it on, turns it off, and sets how bright it glows. Three things, done properly.</p>
     <div class="actions reveal" style="--d:.24s">
-      <a class="btn primary" href="/Vagalume.zip" download data-umami-event="Download" data-umami-event-place="end" data-i18n="download">Download free</a>
+      <a class="btn primary" href="https://github.com/johannbeckerr/vagalume-site/releases/latest/download/Vagalume.zip" data-umami-event="Download" data-umami-event-place="end" data-i18n="download">Download free</a>
       <a class="btn coffee" href="https://buymeacoffee.com/johannbecker" target="_blank" rel="noopener" data-umami-event="Donate" data-umami-event-place="end">
         <svg aria-hidden="true"><use href="#cup"/></svg><span data-i18n="coffee">Buy me a coffee</span>
       </a>
@@ -232,7 +234,7 @@
   <p data-i18n="f2">Version 1.0 · 0.6 MB · Notarized by Apple</p>
   <p data-i18n="f3">An independent project, not affiliated with Apple. It relies on private macOS interfaces, so a system update can break it.</p>
   <p><span data-i18n-html="f4">Designed and built by <a href="https://www.johannbecker.com.br">Johann Becker</a>.</span> <span data-i18n="f5">Vagalume is Portuguese for firefly.</span></p>
-  <p><a href="/privacy" data-i18n="privacy">Privacy</a> · <a href="https://www.linkedin.com/in/johann-beckerr/" target="_blank" rel="noopener">LinkedIn</a></p>
+  <p><a href="/privacy" data-i18n="privacy">Privacy</a> · <a href="https://www.linkedin.com/in/johannbeckerr" target="_blank" rel="noopener">LinkedIn</a></p>
 </footer>
 
 <script>
@@ -247,7 +249,7 @@
       t1: 'The light on your MacBook Pro’s lid.', t2: 'On, off, and how bright.',
       fly: 'Logo light', brightness: 'Brightness',
       hint: 'Try it: click the firefly, drag the slider.', off: 'Off', nits: n => `${n} nits`,
-      download: 'Download free', coffee: 'Buy me a coffee',
+      download: 'Download free', coffee: 'Buy me a coffee', count: n => `${n} downloads`,
       note: '<b>Completely free.</b> If you like it, a coffee is always welcome.',
       m1: 'No blinking.', m2: 'No breathing.', m3: 'No modes.', m4: 'Just the light.',
       lede: 'Your logo doesn’t need a light show. Vagalume turns it on, turns it off, and sets how bright it glows. Three things, done properly.',
@@ -263,7 +265,7 @@
       t1: 'A luz na tampa do seu MacBook Pro.', t2: 'Liga, desliga e ajusta o brilho.',
       fly: 'Luz do logo', brightness: 'Brilho',
       hint: 'Experimente: clique no vagalume, arraste o controle.', off: 'Desligada', nits: n => `${n} nits`,
-      download: 'Baixar grátis', coffee: 'Me pague um café',
+      download: 'Baixar grátis', coffee: 'Me pague um café', count: n => `${n} downloads`,
       note: '<b>Totalmente gratuito.</b> Se gostar, um café é sempre bem-vindo.',
       m1: 'Sem piscar.', m2: 'Sem pulsar.', m3: 'Sem modos.', m4: 'Só a luz.',
       lede: 'Seu logo não precisa de um show de luzes. O Vagalume liga, desliga e ajusta o brilho. Três coisas, bem feitas.',
@@ -279,7 +281,7 @@
       t1: 'La luce sul coperchio del tuo MacBook Pro.', t2: 'Accendi, spegni, regola la luminosità.',
       fly: 'Luce del logo', brightness: 'Luminosità',
       hint: 'Provalo: fai clic sulla lucciola, trascina il cursore.', off: 'Spenta', nits: n => `${n} nit`,
-      download: 'Scarica gratis', coffee: 'Offrimi un caffè',
+      download: 'Scarica gratis', coffee: 'Offrimi un caffè', count: n => `${n} download`,
       note: '<b>Completamente gratuito.</b> Se ti piace, un caffè è sempre gradito.',
       m1: 'Niente lampeggi.', m2: 'Niente pulsazioni.', m3: 'Niente modalità.', m4: 'Solo la luce.',
       lede: 'Il tuo logo non ha bisogno di uno spettacolo di luci. Vagalume lo accende, lo spegne e ne regola la luminosità. Tre cose, fatte bene.',
@@ -295,7 +297,7 @@
       t1: 'La luz en la tapa de tu MacBook Pro.', t2: 'Enciende, apaga y ajusta el brillo.',
       fly: 'Luz del logo', brightness: 'Brillo',
       hint: 'Pruébalo: haz clic en la luciérnaga y arrastra el control.', off: 'Apagada', nits: n => `${n} nits`,
-      download: 'Descargar gratis', coffee: 'Invítame a un café',
+      download: 'Descargar gratis', coffee: 'Invítame a un café', count: n => `${n} descargas`,
       note: '<b>Totalmente gratis.</b> Si te gusta, un café siempre es bienvenido.',
       m1: 'Sin parpadeos.', m2: 'Sin pulsaciones.', m3: 'Sin modos.', m4: 'Solo la luz.',
       lede: 'Tu logo no necesita un espectáculo de luces. Vagalume lo enciende, lo apaga y ajusta su brillo. Tres cosas, bien hechas.',
@@ -311,7 +313,7 @@
       t1: 'La lumière au dos de votre MacBook Pro.', t2: 'Allumez, éteignez, réglez l’intensité.',
       fly: 'Lumière du logo', brightness: 'Luminosité',
       hint: 'Essayez : cliquez sur la luciole, faites glisser le curseur.', off: 'Éteinte', nits: n => `${n} nits`,
-      download: 'Télécharger gratuitement', coffee: 'Offrez-moi un café',
+      download: 'Télécharger gratuitement', coffee: 'Offrez-moi un café', count: n => `${n} téléchargements`,
       note: '<b>Entièrement gratuit.</b> Si l’app vous plaît, un café est toujours le bienvenu.',
       m1: 'Pas de clignotement.', m2: 'Pas de pulsation.', m3: 'Pas de modes.', m4: 'Juste la lumière.',
       lede: 'Votre logo n’a pas besoin d’un spectacle de lumières. Vagalume l’allume, l’éteint et règle son intensité. Trois choses, bien faites.',
@@ -327,7 +329,7 @@
       t1: 'MacBook Pro 顶盖上的那束光。', t2: '开、关、调亮度。',
       fly: '标志灯', brightness: '亮度',
       hint: '试一试：点击萤火虫，拖动滑块。', off: '已关闭', nits: n => `${n} 尼特`,
-      download: '免费下载', coffee: '请我喝杯咖啡',
+      download: '免费下载', coffee: '请我喝杯咖啡', count: n => `已下载 ${n} 次`,
       note: '<b>完全免费。</b>如果喜欢，欢迎请我喝杯咖啡。',
       m1: '不闪烁。', m2: '不呼吸。', m3: '没有模式。', m4: '只有光。',
       lede: '你的标志不需要一场灯光秀。Vagalume 只做三件事：开灯、关灯、调节亮度，并把它们做好。',
@@ -368,6 +370,16 @@
   fly.addEventListener('click', () => { on = !on; touched = true; update(); });
   level.addEventListener('input', () => { touched = true; update(); });
 
+  // ── Downloads: GitHub counts every download of the release file. The number
+  //    stays hidden until it is big enough to be worth showing. ──
+  const MIN_DOWNLOADS = 100;
+  const countEl = document.getElementById('count');
+  let downloads = 0;
+  function showCount() {
+    countEl.hidden = downloads < MIN_DOWNLOADS;
+    if (!countEl.hidden) countEl.textContent = t.count(new Intl.NumberFormat(t.code).format(downloads));
+  }
+
   function translate() {
     t = TEXT[lang];
     root.lang = t.code;
@@ -378,11 +390,32 @@
     document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t[el.dataset.i18nAria]); });
     document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     update();
+    showCount();
   }
   document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
     lang = b.dataset.lang; store.set('vagalume-lang', lang); translate();
   }));
   translate();
+
+  // Asked of GitHub at most once an hour per visitor; any failure just
+  // leaves the number hidden.
+  (() => {
+    const KEY = 'vagalume-downloads';
+    try {
+      const saved = JSON.parse(store.get(KEY));
+      if (saved && Date.now() - saved.at < 36e5) { downloads = saved.n; showCount(); return; }
+    } catch {}
+    fetch('https://api.github.com/repos/johannbeckerr/vagalume-site/releases?per_page=100')
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(releases => {
+        downloads = releases.flatMap(r => r.assets)
+          .filter(a => a.name === 'Vagalume.zip')
+          .reduce((sum, a) => sum + a.download_count, 0);
+        store.set(KEY, JSON.stringify({ n: downloads, at: Date.now() }));
+        showCount();
+      })
+      .catch(() => {});
+  })();
 
   // ── Reveal on scroll ─────────────────────────────────
   const targets = document.querySelectorAll('.reveal');

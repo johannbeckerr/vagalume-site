@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/Vagalume.zip",
+      "destination": "https://github.com/johannbeckerr/vagalume-site/releases/latest/download/Vagalume.zip",
+      "permanent": false
+    }
+  ]
+}
